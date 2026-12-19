@@ -417,6 +417,13 @@ describe('Search Utils', () => {
     expect(result).toStrictEqual('?_total=accurate');
   });
 
+  test.each(['true', 'text', 'data'] as const)('Format Patient search _summary=%s', (summary) => {
+    const result = formatSearchQuery({ resourceType: 'Patient', summary, count: 5 });
+    expect(result).toStrictEqual(`?_count=5&_summary=${summary}`);
+    // Round trip: paging links built from a parsed request must keep the summary mode
+    expect(parseSearchRequest('Patient' + result).summary).toStrictEqual(summary);
+  });
+
   test('Format number not equals', () => {
     expect(
       formatSearchQuery({

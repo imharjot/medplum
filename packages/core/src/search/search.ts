@@ -587,6 +587,10 @@ export function formatSearchQuery(definition: SearchRequest): string {
     params.push('_type=' + definition.types.join(','));
   }
 
+  if (definition.summary) {
+    params.push('_summary=' + definition.summary);
+  }
+
   for (const target of definition.include ?? EMPTY) {
     params.push(formatIncludeTarget('_include', target));
   }
